@@ -32,8 +32,17 @@ public partial class ConfiguracoesPage : ContentPage, INotifyPropertyChanged
     // Evento: Botão Voltar
     private async void BotaoVoltarPainelGestao(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(".."); ;
-        // await Navigation.PopAsync(); // Descomente quando tiver navegação configurada
+        try
+        {
+            // NAVEGAÇÃO ABSOLUTA - Vai direto para GraficosDetalhadosPage
+            await Shell.Current.GoToAsync("//GraficosDetalhadosPage");
+            System.Diagnostics.Debug.WriteLine("✅ Navegou para GraficosDetalhadosPage");
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"❌ ERRO: {ex.Message}");
+            await DisplayAlert("Erro", $"Navegação falhou: {ex.Message}", "OK");
+        }
     }
 
     // Evento: Salvar Alterações

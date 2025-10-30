@@ -16,14 +16,21 @@
               HeightRequest="60">
 
             <!-- Botão Voltar -->
-            <ImageButton Grid.Column="0"
-                         Source="seta_direita.png"  
-                         HeightRequest="44"
-                         WidthRequest="44"
-                         BackgroundColor="Transparent"
-                         Clicked="BotaoVoltarPainelGestao"
-                         HorizontalOptions="Start"
-                         VerticalOptions="Center"/>
+            <Grid Grid.Column="0" 
+             WidthRequest="44" 
+             HeightRequest="44"
+             HorizontalOptions="Start"
+             VerticalOptions="Center">
+             <Grid.GestureRecognizers>
+               <TapGestureRecognizer Tapped="BotaoVoltarPainelGestao"/>
+             </Grid.GestureRecognizers>
+
+                <Label Text="←"
+               FontSize="32"
+               TextColor="White"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"/>
+            </Grid>
 
             <!-- Título -->
             <Label Grid.Column="1"
@@ -36,7 +43,7 @@
 
             <!-- Menu -->
             <ImageButton Grid.Column="2"
-                         Source="icone_menu.png"  
+                         Source="icone_menu_hamburguer.png.png"  
                          HeightRequest="44"
                          WidthRequest="44"
                          BackgroundColor="Transparent"
